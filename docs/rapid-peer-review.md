@@ -50,7 +50,7 @@ This review is not Go/No-Go ready because **InfoSec Alignment** is rated **Fail*
 
 - Criterion 1 (Modified-File Inventory)  
 	Cause (file/pattern): Untracked implementation files in `agent.py`, `models.py`, `tools/`, and `tests/` caused review-scope vs implementation-scope mismatch.  
-	Resolution: Committed implementation and test artifacts to align repository inventory with review scope in commit `c468f05` (plus prior agent/test commit `e575aba`).  
+	Resolution: Committed implementation and test artifacts to align repository inventory with review scope in commit `c468f05` (plus prior agent/test commit `e575aba`), and excluded local scratch artifacts via `.gitignore` in commit `f0b11aa`.  
 	Status: Resolved.
 
 - Criterion 3 (InfoSec Alignment)  
