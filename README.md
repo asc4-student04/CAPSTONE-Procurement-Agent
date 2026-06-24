@@ -20,38 +20,38 @@ At certification, each category must clear an 80% bar to pass; teams should targ
 
 ### Category 1: Agent functionality and correctness
 
-- [ ] The agent accepts a `PurchaseRequest` as input and returns a `ProcurementRecommendation`
-- [ ] The recommendation is always one of `approve`, `deny`, or `escalate`
-- [ ] Every recommendation includes a non-empty `rationale` referencing which check(s) drove the decision
-- [ ] The agent performs all four checks: budget, vendor duplication, policy compliance, risk assessment
-- [ ] All three decision types are reachable using the provided sample requests in `mock_data/requests.json`
+- [x] The agent accepts a `PurchaseRequest` as input and returns a `ProcurementRecommendation`
+- [x] The recommendation is always one of `approve`, `deny`, or `escalate`
+- [x] Every recommendation includes a non-empty `rationale` referencing which check(s) drove the decision
+- [x] The agent performs all four checks: budget, vendor duplication, policy compliance, risk assessment
+- [x] All three decision types are reachable using the provided sample requests in `mock_data/requests.json`
 - [ ] The agent runs end to end on all 15 sample requests without crashing or unhandled exceptions
-- [ ] Tool docstrings are clear enough that the agent reliably selects the correct tool for each check
+- [x] Tool docstrings are clear enough that the agent reliably selects the correct tool for each check
 
 ### Category 2: Spec-driven design quality
 
-- [ ] An OpenSpec change directory `openspec/changes/add-procurement-intelligence-agent/` exists, produced by `/opsx-propose`
-- [ ] `openspec/changes/add-procurement-intelligence-agent/proposal.md` is coherent: states why the change is being made, what is changing (capabilities added, modified, or removed), and what the impact is
-- [ ] `openspec/changes/add-procurement-intelligence-agent/specs/` contains delta specs for every capability the agent introduces (models, data loader, four tools, agent wiring) with measurable acceptance criteria
-- [ ] `openspec/changes/add-procurement-intelligence-agent/design.md` documents the architectural decisions (priority of decision rules, tool selection logic, error-handling fallback path)
+- [x] An OpenSpec change directory `openspec/changes/add-procurement-intelligence-agent/` exists, produced by `/opsx-propose`
+- [x] `openspec/changes/add-procurement-intelligence-agent/proposal.md` is coherent: states why the change is being made, what is changing (capabilities added, modified, or removed), and what the impact is
+- [x] `openspec/changes/add-procurement-intelligence-agent/specs/` contains delta specs for every capability the agent introduces (models, data loader, four tools, agent wiring) with measurable acceptance criteria
+- [x] `openspec/changes/add-procurement-intelligence-agent/design.md` documents the architectural decisions (priority of decision rules, tool selection logic, error-handling fallback path)
 - [ ] `openspec/changes/add-procurement-intelligence-agent/tasks.md` lists the implementation steps and is fully checked off when implementation is complete
-- [ ] `openspec validate add-procurement-intelligence-agent` (or `openspec validate --all`) passes with no structural failures
-- [ ] Pydantic models match the delta spec exactly (typed fields, validators, allowed values for `decision`)
+- [x] `openspec validate add-procurement-intelligence-agent` (or `openspec validate --all`) passes with no structural failures
+- [x] Pydantic models match the delta spec exactly (typed fields, validators, allowed values for `decision`)
 - [ ] Commit history shows the OpenSpec proposal authored before its implementation, not backfilled
 
 ### Category 3: Engineering quality
 
-- [ ] Tool-level test coverage in `tests/` (not just the agent class)
-- [ ] Tests cover decision logic and edge cases, including at least one partial-data scenario
-- [ ] Tool errors have a defined fallback path: when a tool is unavailable or fails, the agent returns a partial recommendation with the failure surfaced in the rationale, not a generic error
-- [ ] Schema validation on agent inputs and outputs; out-of-policy inputs trigger a refusal or escalation rather than a silent pass
-- [ ] No hardcoded secrets or credentials in the repository
-- [ ] Code is readable: docstrings on every public function, named constants for magic numbers, naming reflects intent
-- [ ] pytest suite passes covering at minimum: approve, deny, policy-deny, and escalate
+- [x] Tool-level test coverage in `tests/` (not just the agent class)
+- [x] Tests cover decision logic and edge cases, including at least one partial-data scenario
+- [x] Tool errors have a defined fallback path: when a tool is unavailable or fails, the agent returns a partial recommendation with the failure surfaced in the rationale, not a generic error
+- [x] Schema validation on agent inputs and outputs; out-of-policy inputs trigger a refusal or escalation rather than a silent pass
+- [x] No hardcoded secrets or credentials in the repository
+- [x] Code is readable: docstrings on every public function, named constants for magic numbers, naming reflects intent
+- [x] pytest suite passes covering at minimum: approve, deny, policy-deny, and escalate
 
 ### Category 4: RAPID controls execution (ITC.009 and ITC.004)
 
-- [ ] `docs/rapid-peer-review.md` exists with all six RAPID Code Work Product criteria rated and a summary recommendation (approved / approved with conditions / not approved)
+- [x] `docs/rapid-peer-review.md` exists with all six RAPID Code Work Product criteria rated and a summary recommendation (approved / approved with conditions / not approved)
 - [ ] All Fail findings in the peer review are resolved; all Needs Attention findings are resolved or formally accepted with written rationale
 - [ ] `docs/go-no-go-checklist.md` is completed with every section filled: requirements, code review, test results, outstanding issues, backout plan, decision
 - [ ] The Go/No-Go Decision Rationale is evidence-backed (specific test counts, peer review rating, acceptance criteria status), not asserted
