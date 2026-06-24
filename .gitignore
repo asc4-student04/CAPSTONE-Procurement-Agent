@@ -2,3 +2,5 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+scratch_*.py
+docs/rationale-eval-report.md
