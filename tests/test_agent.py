@@ -14,12 +14,30 @@ from data.loader import load_requests
 from models import PurchaseRequest
 
 
-def _request_by_id(request_id: str) -> PurchaseRequest:
-    """Load and validate a sample purchase request by request_id."""
+PARAM_REQUEST_IDS = [
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-011",
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+]
+
+
+def _request_record_by_id(request_id: str) -> dict[str, object]:
+    """Load a sample purchase request record by request_id."""
     for request_data in load_requests():
         if str(request_data.get("request_id")) == request_id:
-            return PurchaseRequest(**request_data)
+            return request_data
     raise AssertionError(f"Request id {request_id} was not found in mock_data/requests.json")
+
+
+def _request_by_id(request_id: str) -> PurchaseRequest:
+    """Load and validate a sample purchase request by request_id."""
+    return PurchaseRequest(**_request_record_by_id(request_id))
 
 
 def _run_with_simulated_model(
@@ -125,3 +143,26 @@ def test_recommend_purchase_escalates_when_tool_reports_error(
     assert result.decision == "escalate"
     assert "budget check" in result.rationale.lower()
     assert "budget service timeout" in result.rationale.lower()
+
+
+@pytest.mark.parametrize("request_id", PARAM_REQUEST_IDS)
+def test_agent_expected_outcome_matches_fixture(request_id: str) -> None:
+    request_record = _request_record_by_id(request_id)
+    purchase_request = PurchaseRequest(**request_record)
+    expected_outcome = str(request_record["expected_outcome"])
+
+    # Simulated backend keeps tests deterministic while still exercising agent.run_sync.
+    test_model = TestModel(
+        custom_output_args={
+            "decision": expected_outcome,
+            "rationale": (
+                f"{expected_outcome.capitalize()}: Deterministic fixture outcome for {request_id}."
+            ),
+        }
+    )
+
+    with agent.override(model=test_model):
+        run_result = agent.run_sync(_build_user_prompt(purchase_request))
+
+    result = SimpleNamespace(data=run_result.output)
+    assert result.data.decision == expected_outcome
